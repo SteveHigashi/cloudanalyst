@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="News, analysis, and commentary from The Cloud Analyst, cloud computing, AI, blockchain, IoT, and emerging technology.">
+<meta http-equiv="X-Frame-Options" content="DENY"><meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<title>News &amp; Research, The Cloud Analyst</title>
+<link rel="stylesheet" href="tca.css">
+<style>
+
+/* ── BLOG HEADER ──────────────────────────────────── */
+.blog-header{
+  padding-top:148px;padding-bottom:60px;
+  background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-0) 100%);
+  position:relative;overflow:hidden;
+}
+.blog-header .grid-bg::before{background-size:50px 50px}
+.blog-header-inner{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:32px}
+.blog-header .glow-blob-1{top:-30%;right:-5%;width:600px;height:500px}
+
+/* ── FILTER BAR ───────────────────────────────────── */
+.filter-wrap{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.filter-label{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-right:4px;
+}
+.f-pill{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  padding:7px 16px;border-radius:100px;
+  border:1px solid var(--b0);color:var(--t2);
+  background:transparent;transition:all .2s;cursor:pointer;
+}
+.f-pill:hover{color:var(--t1);border-color:var(--b1)}
+.f-pill.on{
+  color:var(--blue);border-color:rgba(26,143,255,0.35);
+  background:rgba(26,143,255,0.08);
+}
+
+/* ── FEATURED ─────────────────────────────────────── */
+.featured-wrap{padding:60px 0 0}
+.featured-label{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.featured-label::before{content:'';width:16px;height:1px;background:var(--t2)}
+.featured-card{
+  display:grid;grid-template-columns:1.1fr 0.9fr;
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-xl);overflow:hidden;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  text-decoration:none;
+}
+.featured-card:hover{
+  border-color:var(--b-blue);
+  box-shadow:0 24px 80px rgba(0,0,0,0.5),0 0 48px rgba(26,143,255,0.1);
+  transform:translateY(-3px);
+}
+.featured-card:hover .featured-visual-inner{transform:scale(1.02)}
+.featured-visual{
+  overflow:hidden;position:relative;min-height:360px;
+  background:linear-gradient(135deg,#060f22 0%,#0a1e44 50%,#06142e 100%);
+}
+.featured-visual-inner{
+  position:absolute;inset:0;transition:transform .6s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;justify-content:center;
+}
+/* Each article gets a unique visual — set via data-visual class */
+.vis-default .grid-bg::before{background-size:40px 40px}
+.vis-word{
+  font-family:var(--f-display);font-weight:800;font-size:7rem;
+  letter-spacing:-0.05em;line-height:1;
+  background:var(--chrome);background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 6s ease-in-out infinite;
+  opacity:0.15;user-select:none;position:relative;z-index:1;
+  padding:0 20px;text-align:center;
+}
+/* Blue accent line bottom of visual */
+.featured-visual::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  opacity:0.6;
+}
+.featured-body{
+  padding:44px 40px;display:flex;flex-direction:column;justify-content:center;
+}
+.featured-meta{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.featured-title{
+  font-family:var(--f-display);font-size:1.7rem;font-weight:800;
+  letter-spacing:-0.03em;line-height:1.2;margin-bottom:14px;color:var(--t0);
+}
+.featured-excerpt{font-size:0.94rem;color:var(--t1);line-height:1.75;margin-bottom:28px;flex-grow:1}
+.read-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--blue);transition:gap .2s;
+}
+.featured-card:hover .read-link{gap:14px}
+@media(max-width:768px){
+  .featured-card{grid-template-columns:1fr}
+  .featured-visual{min-height:220px}
+  .featured-body{padding:28px}
+  .featured-title{font-size:1.35rem}
+}
+
+/* ── ARTICLE GRID ─────────────────────────────────── */
+.grid-section{padding:60px 0 110px}
+.grid-header{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:36px;flex-wrap:wrap;gap:12px;
+}
+.grid-count{
+  font-family:var(--f-mono);font-size:0.68rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--t2);
+}
+.articles-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:18px;
+}
+/* Article card */
+.ac{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  text-decoration:none;position:relative;
+}
+.ac::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.ac:hover{
+  border-color:var(--b-blue);transform:translateY(-4px);
+  box-shadow:0 16px 48px rgba(0,0,0,0.4),0 0 24px rgba(26,143,255,0.07);
+}
+.ac:hover::before{opacity:1}
+.ac-thumb{
+  height:120px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#080f20 0%,#0c1a38 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.ac-thumb-word{
+  font-family:var(--f-display);font-weight:800;font-size:3rem;
+  letter-spacing:-0.04em;opacity:0.12;
+  background:var(--chrome);background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 6s ease-in-out infinite;user-select:none;
+}
+.ac-thumb .grid-bg::before{background-size:30px 30px}
+.ac-body{padding:24px;flex-grow:1;display:flex;flex-direction:column}
+.ac-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ac-tag{
+  font-family:var(--f-mono);font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--blue);padding:3px 9px;background:var(--blue-glow);border-radius:4px;
+}
+.ac-date{font-size:0.72rem;color:var(--t2)}
+.ac-read{font-size:0.7rem;color:var(--t2)}
+.ac-title{
+  font-family:var(--f-display);font-size:1.1rem;font-weight:700;
+  letter-spacing:-0.02em;line-height:1.35;
+  color:var(--t0);margin-bottom:10px;flex-grow:1;
+}
+.ac-excerpt{font-size:0.84rem;color:var(--t1);line-height:1.65;margin-bottom:18px}
+.ac-more{
+  font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--t2);display:flex;align-items:center;gap:6px;transition:all .2s;
+  margin-top:auto;
+}
+.ac:hover .ac-more{color:var(--blue)}
+.ac-more::after{content:'→';transition:transform .2s}
+.ac:hover .ac-more::after{transform:translateX(4px)}
+
+/* Hidden when filtered out */
+.ac[hidden]{display:none!important}
+
+/* ── EMPTY STATE ──────────────────────────────────── */
+.empty-state{
+  grid-column:1/-1;text-align:center;
+  padding:80px 20px;color:var(--t2);font-size:0.92rem;
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="The Cloud Analyst">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#1558d6"/>
+        <path d="M9 12 L16 8 L23 12 L23 20 L16 24 L9 20 Z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="20" x2="23" y2="20" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="16" cy="16" r="1.8" fill="#fff"/>
+      </svg>
+      <span class="nav-logo-text">THE CLOUD ANALYST</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="news.html" class="active">News &amp; Research</a>
+      <a href="about.html">About</a>
+      <a href="showcase.html">Showcase</a>
+      <div class="nav-dropdown">
+        <a href="resources.html">Resources ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="resources.html#books">Books</a>
+          <a href="resources.html#documents">Documents</a>
+          <a href="resources.html#presentations">Presentations</a>
+          <a href="resources.html#videos">Videos</a>
+          <a href="resources.html#whitepapers">White Papers</a>
+        </div>
+      </div>
+      <a href="glossary.html">Glossary</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- HEADER -->
+  <section class="blog-header">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="grid-bg"></div>
+    <div class="wrap blog-header-inner">
+      <div>
+        <div class="ph-line"></div>
+        <div class="label">News &amp; Research</div>
+        <h1 style="font-family:var(--f-display);font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-0.03em;line-height:1.08">
+          Articles &amp; <span class="chrome">Commentary</span>
+        </h1>
+      </div>
+      <!-- FILTER PILLS — add a new data-cat value for each new category you use -->
+      <div class="filter-wrap">
+        <span class="filter-label">Filter</span>
+        <button class="f-pill on" data-cat="all" onclick="filter(this)">All</button>
+        <button class="f-pill" data-cat="virtualization" onclick="filter(this)">Virtualization</button>
+        <button class="f-pill" data-cat="ai" onclick="filter(this)">AI</button>
+        <button class="f-pill" data-cat="cloud" onclick="filter(this)">Cloud</button>
+        <button class="f-pill" data-cat="blockchain" onclick="filter(this)">Blockchain</button>
+        <button class="f-pill" data-cat="iot" onclick="filter(this)">IoT</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="c-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       FEATURED ARTICLE
+       → To change: update href, data-cat, data-vis,
+         .vis-word text, category tag, date, title, excerpt
+       ═══════════════════════════════════════════════════ -->
+  <div class="wrap featured-wrap">
+    <div class="featured-label">Featured</div>
+    <a href="articles/xen-or-kvm-xen-strikes-back.html"
+       class="featured-card"
+       data-cat="virtualization">
+      <div class="featured-visual">
+        <div class="featured-visual-inner vis-default">
+          <div class="grid-bg"></div>
+          <div class="vis-word">Xen</div>
+        </div>
+      </div>
+      <div class="featured-body">
+        <div class="featured-meta">
+          <span class="art-tag">Virtualization</span>
+          <span class="ac-date">Dec 16, 2017</span>
+          <span class="ac-read">8 min read</span>
+        </div>
+        <div class="featured-title">XEN or KVM: XEN Strikes Back! Most Popular Hypervisor, Worldwide</div>
+        <p class="featured-excerpt">Xen is the more mature and most popular non-commercial virtualization product, but has it slowed down? A deep dive into global hypervisor market share, from AWS to VMware, with original research and first-hand industry analysis.</p>
+        <span class="read-link">Read Analysis →</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       ARTICLE GRID
+       → To add a new article: copy one .ac block,
+         update href, data-cat, .ac-thumb-word,
+         .ac-tag, .ac-date, .ac-read, .ac-title, .ac-excerpt
+       ═══════════════════════════════════════════════════ -->
+  <section class="grid-section">
+    <div class="wrap">
+      <div class="grid-header">
+        <div class="s-label">All News &amp; Research</div>
+        <div class="grid-count" id="count">2 posts</div>
+      </div>
+
+      <div class="articles-grid" id="grid">
+
+        <!-- ARTICLE CARD: Rise of KVM -->
+        <a href="articles/xen-or-kvm-rise-of-kvm.html"
+           class="ac"
+           data-cat="virtualization">
+          <div class="ac-thumb">
+            <div class="grid-bg"></div>
+            <div class="ac-thumb-word">KVM</div>
+          </div>
+          <div class="ac-body">
+            <div class="ac-meta">
+              <span class="ac-tag">Virtualization</span>
+              <span class="ac-date">Jan 22, 2018</span>
+              <span class="ac-read">6 min read</span>
+            </div>
+            <div class="ac-title">Xen Or KVM, The Rise of KVM</div>
+            <p class="ac-excerpt">The debate lives on. A field report from Singapore and conversations with over 100 industry contacts, why KVM is rapidly becoming the hypervisor of choice.</p>
+            <span class="ac-more">Read More</span>
+          </div>
+        </a>
+
+        <!-- ─────────────────────────────────────────────
+             PASTE NEW ARTICLE CARDS ABOVE THIS LINE
+             Copy the block above, change 5 things:
+             1. href="articles/YOUR-FILENAME.html"
+             2. data-cat="your-category"
+             3. .ac-thumb-word — 1 or 2 word visual
+             4. .ac-tag, .ac-date, .ac-read
+             5. .ac-title and .ac-excerpt
+             ───────────────────────────────────────────── -->
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="f-logo chrome-s">The Cloud Analyst</span>
+    <span class="f-copy">&copy; 2026 The Cloud Analyst. All rights reserved.</span>
+    <div class="f-links">
+      <a href="#">RSS</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function filter(btn) {
+  const cat = btn.dataset.cat;
+  document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+
+  // Filter featured
+  const feat = document.querySelector('.featured-card');
+  if (cat === 'all' || feat.dataset.cat === cat) {
+    feat.closest('.featured-wrap').style.display = '';
+  } else {
+    feat.closest('.featured-wrap').style.display = 'none';
+  }
+
+  // Filter grid
+  let visible = 0;
+  document.querySelectorAll('.ac').forEach(card => {
+    const show = cat === 'all' || card.dataset.cat === cat;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+
+  // Update count
+  document.getElementById('count').textContent = visible + (visible === 1 ? ' article' : ' articles');
+}
+
+document.querySelectorAll('.nav-links a').forEach(l =>
+  l.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'))
+);
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ═══════════════════════════════════════════════════════════
+     CHANGE 1 OF 5: Update this description for every article
+     ═══════════════════════════════════════════════════════════ -->
+<meta name="description" content="What governments can and cannot do about AI. Why the real risk is not what you think.">
+<meta http-equiv="X-Frame-Options" content="DENY"><meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<!-- ═══════════════════════════════════════════════════════════
+     CHANGE 2 OF 5: Page title
+     ═══════════════════════════════════════════════════════════ -->
+<title>The New Dark Age | The Cloud Analyst</title>
+<link rel="stylesheet" href="../tca.css">
+<style>
+/* ── ARTICLE LAYOUT ─────────────────────────────────── */
+.art-header{
+  padding-top:148px;padding-bottom:56px;
+  background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-0) 100%);
+  position:relative;overflow:hidden;
+}
+.art-header .grid-bg::before{background-size:50px 50px}
+.art-header-inner{position:relative;z-index:2}
+
+/* Visual banner — the large decorative element below the headline */
+.art-banner{
+  height:280px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#060f22 0%,#0a1e44 50%,#06142e 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.art-banner::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+}
+.banner-word{
+  font-family:var(--f-display);font-weight:800;font-size:10rem;
+  letter-spacing:-0.05em;line-height:1;
+  background:var(--chrome);background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 6s ease-in-out infinite;
+  opacity:0.12;user-select:none;position:relative;z-index:1;
+}
+@media(max-width:600px){.banner-word{font-size:5rem}.art-banner{height:180px}}
+
+/* ── BODY LAYOUT ────────────────────────────────────── */
+.art-layout{
+  display:grid;
+  grid-template-columns:1fr 280px;
+  gap:64px;
+  padding:72px 0 110px;
+  align-items:start;
+}
+@media(max-width:900px){
+  .art-layout{grid-template-columns:1fr;gap:48px}
+  .art-sidebar{display:none}
+}
+
+/* ── PROSE OVERRIDES FOR ARTICLES ───────────────────── */
+.art-prose{max-width:none}
+.art-prose p{font-size:1.05rem;line-height:1.85;margin-bottom:26px;color:var(--t1)}
+.art-prose h2{
+  font-family:var(--f-display);font-size:1.8rem;font-weight:800;
+  letter-spacing:-0.03em;margin:56px 0 18px;color:var(--t0);
+  padding-top:56px;border-top:1px solid var(--b0);
+}
+.art-prose h3{
+  font-family:var(--f-display);font-size:1.25rem;font-weight:700;
+  letter-spacing:-0.02em;margin:36px 0 12px;color:var(--t0);
+}
+.art-prose ul,.art-prose ol{margin:0 0 26px 0;padding:0}
+.art-prose ul li,.art-prose ol li{
+  font-size:1rem;line-height:1.8;color:var(--t1);
+  padding:6px 0 6px 24px;position:relative;
+}
+.art-prose ul li::before{
+  content:'';position:absolute;left:0;top:15px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue);opacity:0.55;
+}
+.art-prose ol{counter-reset:ol;padding-left:0}
+.art-prose ol li{counter-increment:ol;padding-left:32px}
+.art-prose ol li::before{
+  content:counter(ol);position:absolute;left:0;
+  font-family:var(--f-mono);font-size:0.72rem;color:var(--blue);
+  font-weight:700;top:8px;
+}
+.art-prose blockquote{
+  border-left:2px solid var(--b-blue);
+  margin:36px 0;padding:18px 28px;
+  background:rgba(26,143,255,0.04);border-radius:0 var(--r-md) var(--r-md) 0;
+}
+.art-prose blockquote p{color:var(--t1);font-style:italic;font-size:1.05rem;margin-bottom:0}
+.art-prose a{color:var(--blue);border-bottom:1px solid rgba(26,143,255,0.3);transition:border-color .2s}
+.art-prose a:hover{border-color:var(--blue)}
+.art-prose code{
+  font-family:var(--f-mono);font-size:0.85em;
+  background:rgba(26,143,255,0.08);border:1px solid var(--b-blue);
+  border-radius:4px;padding:2px 8px;color:var(--t0);
+}
+.art-prose pre{
+  background:var(--bg-2);border:1px solid var(--b0);
+  border-radius:var(--r-md);padding:24px;overflow-x:auto;margin:28px 0;
+}
+.art-prose pre code{background:none;border:none;padding:0;font-size:0.88rem;line-height:1.7}
+.art-prose hr{border:none;border-top:1px solid var(--b0);margin:56px 0}
+
+/* ── SIDEBAR ────────────────────────────────────────── */
+.art-sidebar{position:sticky;top:96px}
+.sidebar-meta{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);padding:24px;margin-bottom:20px;
+}
+.sidebar-meta h4{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:14px;
+}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--b0);font-size:0.84rem;
+}
+.meta-row:last-child{border-bottom:none}
+.meta-row .mk{color:var(--t2);font-size:0.78rem}
+.meta-row .mv{color:var(--t1)}
+.sidebar-toc{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);padding:24px;
+}
+.sidebar-toc h4{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:16px;
+}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-list a{
+  font-size:0.82rem;color:var(--t1);padding:7px 10px;
+  border-radius:var(--r-sm);transition:all .2s;display:block;
+  border-left:2px solid transparent;
+}
+.toc-list a:hover{color:var(--t0);background:rgba(255,255,255,0.04);border-left-color:var(--blue)}
+
+/* ── REFERENCES ─────────────────────────────────────── */
+.art-refs{
+  margin-top:64px;padding-top:32px;border-top:1px solid var(--b0);
+}
+.art-refs h4{
+  font-family:var(--f-mono);font-size:0.65rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:16px;
+}
+.art-refs ol{list-style:decimal;padding-left:20px}
+.art-refs li{font-size:0.82rem;color:var(--t2);margin-bottom:8px;line-height:1.5}
+.art-refs a{color:var(--blue);word-break:break-all}
+
+/* ── BOTTOM NAV ─────────────────────────────────────── */
+.art-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:40px 0;border-top:1px solid var(--b0);margin-top:64px;
+  flex-wrap:wrap;gap:16px;
+}
+.art-nav a{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--t2);transition:color .2s;
+}
+.art-nav a:hover{color:var(--blue)}
+.art-nav-next{
+  text-align:right;
+  font-family:var(--f-display);font-size:1rem;font-weight:700;
+  color:var(--t0);max-width:300px;margin-left:auto;
+}
+.art-nav-next .label-sm{
+  font-family:var(--f-body);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--t2);
+  display:block;margin-bottom:4px;
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="The Cloud Analyst">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#1558d6"/>
+        <path d="M9 12 L16 8 L23 12 L23 20 L16 24 L9 20 Z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="20" x2="23" y2="20" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="16" cy="16" r="1.8" fill="#fff"/>
+      </svg>
+      <span class="nav-logo-text">THE CLOUD ANALYST</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../news.html" class="active">News &amp; Research</a>
+      <a href="../about.html">About</a>
+      <a href="../showcase.html">Showcase</a>
+      <div class="nav-dropdown">
+        <a href="../resources.html">Resources ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="../resources.html#books">Books</a>
+          <a href="../resources.html#documents">Documents</a>
+          <a href="../resources.html#presentations">Presentations</a>
+          <a href="../resources.html#videos">Videos</a>
+          <a href="../resources.html#whitepapers">White Papers</a>
+        </div>
+      </div>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../contact.html" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ARTICLE HEADER -->
+  <section class="art-header">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="grid-bg"></div>
+    <div class="wrap art-header-inner">
+
+      <!-- Breadcrumb -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:0.78rem;color:var(--t2)">
+        <a href="../news.html" style="color:var(--t2);transition:color .2s" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--t2)'">← All News &amp; Research</a>
+      </div>
+
+      <!-- Meta row -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <!-- ═══════════════════════════════════════════════
+             CHANGE 3 OF 5: category, date, read time
+             ═══════════════════════════════════════════════ -->
+        <span class="art-tag">Op-Ed</span>
+        <span style="font-size:0.78rem;color:var(--t2)">April 2026</span>
+        <span style="font-size:0.78rem;color:var(--t2)">8 min read</span>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════
+           CHANGE 4 OF 5: Article title
+           ═══════════════════════════════════════════════ -->
+      <h1 style="font-family:var(--f-display);font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;max-width:820px">
+        The New Dark Age
+      </h1>
+    </div>
+  </section>
+
+  <!-- VISUAL BANNER -->
+  <div class="art-banner" style="height:auto;max-height:440px;padding:0">
+    <img src="img/OP001_The_New_Dark_Age_Header.png" alt="The New Dark Age" style="width:100%;height:100%;max-height:440px;object-fit:cover;display:block">
+  </div>
+
+  <!-- BODY -->
+  <div class="wrap">
+    <div class="art-layout">
+
+      <!-- ARTICLE CONTENT — write your article here -->
+      <article class="art-prose">
+        <p style="font-size:1.18rem;color:var(--t1);line-height:1.7;font-style:italic;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--b0)">What governments can and cannot do about AI. Why the real risk is not what you think.</p>
+
+        <p>What governments can and cannot do about AI. Why the real risk is not what you think.</p>
+        <p>I want to start with a CD player, because people get this wrong and it matters.</p>
+        <p>The underlying physics of optical disc storage was understood in the 1920s. James Russell patented a working version of what we would recognize as a CD system in 1966. Sony and Philips commercialized it in 1982. That gap, roughly six decades from concept to consumer shelf, was not suppression. No government locked the technology in a vault. No corporation sat on it to protect a competitor. The problem was purely mechanical: the manufacturing precision required to press a disc, the laser diode technology to read it, the digital signal processing to convert it in real time... none of that existed at scale until it did. The CD waited on the rest of the world to catch up.</p>
+        <p>I bring this up because when people ask why certain technologies take so long to reach the public, they tend to assume the delay was a decision. Usually it was not.</p>
+        <p>Usually it was a capability gap. That distinction matters enormously when we try to understand what is actually happening with AI right now, because with AI, there was no capability gap. The technology existed. The compute existed. The talent existed. The release was a decision.</p>
+        <p>What Governments Can Actually Control The question of whether a government can say "not yet" to a technology is more complicated than it sounds. The answer depends almost entirely on how the technology was developed.</p>
+        <p>If a technology emerges from federally funded research, the government has real leverage. The Bayh-Dole Act of 1980 established the framework most people don't know exists: universities and institutions receiving federal grants can retain patent rights on their inventions, but the government retains a license to use those inventions and, in certain conditions, can invoke march-in rights to compel licensing to third parties. Before Bayh-Dole, only about 5% of federally funded patents were ever commercialized. The law was designed to fix that, which it did, while preserving government oversight as a condition of the funding.</p>
+        <p>If a technology is physically dangerous, the government has other tools. Export controls, classification, regulatory approval requirements. Nuclear, biological, chemical agents... these categories exist because the technology itself can cause mass harm and because producing it requires infrastructure that governments can monitor and restrict. The framework for "not yet" in these cases has legal teeth.</p>
+        <p>If a random citizen invents something in their garage, entirely with private funds, with no weapon application and no federal approval requirement to deploy... the government's ability to say not yet is essentially limited to export controls. They can restrict sharing it with foreign nationals or foreign governments. They cannot easily prevent domestic release. There is no prior restraint mechanism in US law for privately developed civilian technology that does not fit the dangerous categories above.</p>
+        <p>Most people assume governments have more control over technology release than they actually do. The legal infrastructure for suppression is narrower than the mythology suggests.</p>
+        <p>AI sits in an uncomfortable position relative to all of this. The major frontier models were developed by private companies, not government labs, using private capital. That puts them outside the Bayh-Dole framework entirely. They are not physically dangerous in the way that nuclear or biological technologies are, so the hardest regulatory tools do not apply. The compute required to train them is commercially available. The weights, once they exist, can fit on a hard drive.</p>
+        <p>In February 2023, Meta released LLaMA to vetted researchers under a noncommercial license. One week later, the weights were on 4chan. Within days they were on BitTorrent. Within weeks, developers had the model running on consumer laptops. Meta filed takedown requests. GitHub complied. The torrent kept seeding.</p>
+        <p>The moment that happened, the ability to contain the technology, even if someone had wanted to, was gone. The genie does not go back in the bottle because you send a DMCA notice.</p>
+        <p>The Biden administration attempted the most serious regulatory intervention the US government had managed. Executive Order 14110, signed October 30, 2023, established compute thresholds for frontier model reporting requirements.</p>
+        <p>Companies training models above 10^26 floating point operations would be required to disclose safety testing results to the government. An administration official acknowledged at the briefing that the threshold was deliberately set above any currently existing model, designed to capture the next generation rather than the current one. The order was revoked by the Trump administration on its first day in office.</p>
+        <p>So the honest picture is this. The government tried to build a notification framework, not a prior restraint framework. They got the notification requirement for about fourteen months before it was scrapped. The technology kept advancing regardless. The idea that governments chose to release AI, as if they held a key and decided to turn it, is a generous reframing of a situation where the lock was picked before anyone decided to use it.</p>
+        <h2>The Part That Actually Rhymes With History</h2>
+        <p>Here is where I think the Dark Ages parallel earns its place. It requires understanding what actually caused the Dark Ages rather than what Renaissance scholars assumed caused them.</p>
+        <p>The common version says knowledge was hoarded by monasteries and the church.</p>
+        <p>The printing press liberated it. That is the triumphalist narrative and it is incomplete. The knowledge concentration was real, but it was a symptom, not the cause. What actually collapsed was the infrastructure that had enabled broad knowledge transfer in the first place: Roman roads, trade networks, a common administrative language, economic stability across a continent. When those systems failed, knowledge retreated to the institutions that could still protect and transmit it. The monasteries did not create the Dark Ages by hoarding. They were the last repositories in a world where the conditions for broad transmission had stopped existing.</p>
+        <p>This matters because it reframes what we should be afraid of.</p>
+        <p>The printing press eventually broke the institutional monopoly on interpretation.</p>
+        <p>Once anyone could print, the church could no longer control what people read, what they believed, or how they understood the world. That is the part people remember as triumph. What gets glossed over is the century of chaos that followed: the Wars of Religion, the Thirty Years War, apocalyptic pamphlets printed by the millions, misinformation spreading at industrial scale for the first time in human history. The liberation of knowledge and the destabilization of society happened simultaneously. The Renaissance came later, after the chaos had worked itself out.</p>
+        <p>The printing press parallel for AI is not flattering if you look at it honestly. We are handing out the press before anyone has established what the equivalent of editorial judgment looks like at scale.</p>
+        <h2>The Thesis I Am Actually Making</h2>
+        <p>My read is that governments are not releasing AI deliberately as enlightened policy to prevent a new dark age. A few people in policy circles are thinking in those terms. The framing is not entirely wrong, but it is getting applied to a situation where the release was largely not a choice. The technology escaped controlled distribution in early 2023. The commercial race was already underway. The regulatory apparatus was not fast enough and the legal tools were not sharp enough to contain what was already in motion.</p>
+        <p>The democratization narrative is partly true and partly a face-saving reframe of lost control. Access to GPT-4 is not the same as the printing press, because the printing press was genuinely decentralized. A printer in Mainz had the same technology as a printer in London. The AI equivalent is three companies controlling the frontier models, the infrastructure required to run them at scale and the data pipelines that will determine what the next generation knows. Broad access to a centrally controlled tool is not distributed knowledge. It is one very large monastery with a very good interface.</p>
+        <p>The dark age risk is not that AI releases too fast. That ship has sailed. The risk is the same one that caused the original fragmentation: the collapse of the infrastructure that makes broad knowledge transfer meaningful. In this case, that infrastructure is not roads and trade routes. It is the capacity for critical evaluation... the ability to ask whether something an AI tells you is actually true, who produced the model that generated it, what incentives shaped its outputs and what it cannot know. That capacity is not keeping pace with the deployment. We are handing out ships faster than we are teaching navigation.</p>
+        <p>The companies most likely to become the monasteries of the next era are American, well-funded and facing no serious structural constraint on consolidation.</p>
+        <p>The government that tried to build even a notification framework for frontier models scrapped it in fourteen months. Europe is trying harder and may get further. China is doing the opposite, consolidating deliberately and treating AI infrastructure as a state asset.</p>
+        <p>None of that means the technology should have been suppressed. I do not think it could have been, and I am not sure suppression would have been better than what we have. The CD waited sixty years for the world to be ready. The world does not get sixty years on this one. The technology exists, it is deployed. The question is not release timing anymore.</p>
+        <p>The question is whether we build the infrastructure to make the release meaningful... or whether we end up with a very sophisticated printing press and a new set of wars over who gets to define what it prints.</p>
+        <p>Steven Higashi writes about infrastructure, decision-making and the behavioral patterns behind technology choices.</p>
+        <p>[1] James Russell. Patent No. 4,001,493 (Optical Storage System). Filed 1966, granted January 4, 1977. U.S. Patent and Trademark Office. [2] Patent and Trademark Law Amendments Act (Bayh-Dole Act), Pub. L. 96-517, December 12, 1980. 35 U.S.C. §§ 200-212. [3] Center Forward. "Technology Transfer Explained: The Bayh-Dole Act and March-In Rights."</p>
+        <p>February 7, 2024. Finding: before Bayh-Dole, only 5% of federally funded patents were widely commercialized. [4] Wikipedia. "Llama (language model)." Accessed April 2026. Meta released LLaMA to researchers February 24, 2023; weights appeared on 4chan and BitTorrent March 3, 2023. [5] Biden, J. Executive Order 14110 on Safe, Secure and Trustworthy Development and Use of Artificial Intelligence. October 30, 2023. Compute threshold set at 10^26 FLOPs; administration official confirmed threshold was set above current models at briefing. [6] Time. "Why Biden's AI Executive Order Only Goes So Far." November 1, 2023. Citing Paul Scharre on compute thresholds as a crude proxy for capability. [7] Institute for Law &amp; AI. "The Role of Compute Thresholds for AI Governance." February 21, 2026.</p>
+        <p>Biden's EO 14110 described as one of many orders revoked by President Trump upon entering office.</p>
+      </article>
+
+      <!-- SIDEBAR (auto-hides on mobile) -->
+      <aside class="art-sidebar">
+        <div class="sidebar-meta">
+          <h4>Article Info</h4>
+          <!-- Update these to match your article header -->
+          <div class="meta-row"><span class="mk">Category</span><span class="mv">Op-Ed</span></div>
+          <div class="meta-row"><span class="mk">Published</span><span class="mv">April 2026</span></div>
+          <div class="meta-row"><span class="mk">Read time</span><span class="mv">8 min</span></div>
+          <div class="meta-row"><span class="mk">Author</span><span class="mv">Steven Higashi</span></div>
+        </div>
+
+        <!-- TABLE OF CONTENTS — add one <a> per h2 in your article -->
+        <div class="sidebar-toc">
+          <h4>On This Page</h4>
+          <div class="toc-list">
+            <a href="#">The Part That Actually Rhymes With History</a>
+            <a href="#">The Thesis I Am Actually Making</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="art-nav">
+      <a href="../news.html">← Back to All News &amp; Research</a>
+      
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="f-logo chrome-s">The Cloud Analyst</span>
+    <span class="f-copy">&copy; 2026 The Cloud Analyst. All rights reserved.</span>
+    <div class="f-links">
+      <a href="#">RSS</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-links a').forEach(l =>
+  l.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'))
+);
+</script>
+</body>
+</html>

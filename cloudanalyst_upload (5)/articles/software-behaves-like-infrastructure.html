@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ═══════════════════════════════════════════════════════════
+     CHANGE 1 OF 5: Update this description for every article
+     ═══════════════════════════════════════════════════════════ -->
+<meta name="description" content="Modern software does not behave like a product. It runs continuously, depends on other systems continuously, creates cost continuously, and becomes harder to remove the longer people rely on it.">
+<meta http-equiv="X-Frame-Options" content="DENY"><meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<!-- ═══════════════════════════════════════════════════════════
+     CHANGE 2 OF 5: Page title
+     ═══════════════════════════════════════════════════════════ -->
+<title>Software Behaves Like Infrastructure | The Cloud Analyst</title>
+<link rel="stylesheet" href="../tca.css">
+<style>
+/* ── ARTICLE LAYOUT ─────────────────────────────────── */
+.art-header{
+  padding-top:148px;padding-bottom:56px;
+  background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-0) 100%);
+  position:relative;overflow:hidden;
+}
+.art-header .grid-bg::before{background-size:50px 50px}
+.art-header-inner{position:relative;z-index:2}
+
+/* Visual banner — the large decorative element below the headline */
+.art-banner{
+  height:280px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#060f22 0%,#0a1e44 50%,#06142e 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.art-banner::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+}
+.banner-word{
+  font-family:var(--f-display);font-weight:800;font-size:10rem;
+  letter-spacing:-0.05em;line-height:1;
+  background:var(--chrome);background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 6s ease-in-out infinite;
+  opacity:0.12;user-select:none;position:relative;z-index:1;
+}
+@media(max-width:600px){.banner-word{font-size:5rem}.art-banner{height:180px}}
+
+/* ── BODY LAYOUT ────────────────────────────────────── */
+.art-layout{
+  display:grid;
+  grid-template-columns:1fr 280px;
+  gap:64px;
+  padding:72px 0 110px;
+  align-items:start;
+}
+@media(max-width:900px){
+  .art-layout{grid-template-columns:1fr;gap:48px}
+  .art-sidebar{display:none}
+}
+
+/* ── PROSE OVERRIDES FOR ARTICLES ───────────────────── */
+.art-prose{max-width:none}
+.art-prose p{font-size:1.05rem;line-height:1.85;margin-bottom:26px;color:var(--t1)}
+.art-prose h2{
+  font-family:var(--f-display);font-size:1.8rem;font-weight:800;
+  letter-spacing:-0.03em;margin:56px 0 18px;color:var(--t0);
+  padding-top:56px;border-top:1px solid var(--b0);
+}
+.art-prose h3{
+  font-family:var(--f-display);font-size:1.25rem;font-weight:700;
+  letter-spacing:-0.02em;margin:36px 0 12px;color:var(--t0);
+}
+.art-prose ul,.art-prose ol{margin:0 0 26px 0;padding:0}
+.art-prose ul li,.art-prose ol li{
+  font-size:1rem;line-height:1.8;color:var(--t1);
+  padding:6px 0 6px 24px;position:relative;
+}
+.art-prose ul li::before{
+  content:'';position:absolute;left:0;top:15px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue);opacity:0.55;
+}
+.art-prose ol{counter-reset:ol;padding-left:0}
+.art-prose ol li{counter-increment:ol;padding-left:32px}
+.art-prose ol li::before{
+  content:counter(ol);position:absolute;left:0;
+  font-family:var(--f-mono);font-size:0.72rem;color:var(--blue);
+  font-weight:700;top:8px;
+}
+.art-prose blockquote{
+  border-left:2px solid var(--b-blue);
+  margin:36px 0;padding:18px 28px;
+  background:rgba(26,143,255,0.04);border-radius:0 var(--r-md) var(--r-md) 0;
+}
+.art-prose blockquote p{color:var(--t1);font-style:italic;font-size:1.05rem;margin-bottom:0}
+.art-prose a{color:var(--blue);border-bottom:1px solid rgba(26,143,255,0.3);transition:border-color .2s}
+.art-prose a:hover{border-color:var(--blue)}
+.art-prose code{
+  font-family:var(--f-mono);font-size:0.85em;
+  background:rgba(26,143,255,0.08);border:1px solid var(--b-blue);
+  border-radius:4px;padding:2px 8px;color:var(--t0);
+}
+.art-prose pre{
+  background:var(--bg-2);border:1px solid var(--b0);
+  border-radius:var(--r-md);padding:24px;overflow-x:auto;margin:28px 0;
+}
+.art-prose pre code{background:none;border:none;padding:0;font-size:0.88rem;line-height:1.7}
+.art-prose hr{border:none;border-top:1px solid var(--b0);margin:56px 0}
+
+/* ── SIDEBAR ────────────────────────────────────────── */
+.art-sidebar{position:sticky;top:96px}
+.sidebar-meta{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);padding:24px;margin-bottom:20px;
+}
+.sidebar-meta h4{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:14px;
+}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--b0);font-size:0.84rem;
+}
+.meta-row:last-child{border-bottom:none}
+.meta-row .mk{color:var(--t2);font-size:0.78rem}
+.meta-row .mv{color:var(--t1)}
+.sidebar-toc{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);padding:24px;
+}
+.sidebar-toc h4{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:16px;
+}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-list a{
+  font-size:0.82rem;color:var(--t1);padding:7px 10px;
+  border-radius:var(--r-sm);transition:all .2s;display:block;
+  border-left:2px solid transparent;
+}
+.toc-list a:hover{color:var(--t0);background:rgba(255,255,255,0.04);border-left-color:var(--blue)}
+
+/* ── REFERENCES ─────────────────────────────────────── */
+.art-refs{
+  margin-top:64px;padding-top:32px;border-top:1px solid var(--b0);
+}
+.art-refs h4{
+  font-family:var(--f-mono);font-size:0.65rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:16px;
+}
+.art-refs ol{list-style:decimal;padding-left:20px}
+.art-refs li{font-size:0.82rem;color:var(--t2);margin-bottom:8px;line-height:1.5}
+.art-refs a{color:var(--blue);word-break:break-all}
+
+/* ── BOTTOM NAV ─────────────────────────────────────── */
+.art-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:40px 0;border-top:1px solid var(--b0);margin-top:64px;
+  flex-wrap:wrap;gap:16px;
+}
+.art-nav a{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--t2);transition:color .2s;
+}
+.art-nav a:hover{color:var(--blue)}
+.art-nav-next{
+  text-align:right;
+  font-family:var(--f-display);font-size:1rem;font-weight:700;
+  color:var(--t0);max-width:300px;margin-left:auto;
+}
+.art-nav-next .label-sm{
+  font-family:var(--f-body);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--t2);
+  display:block;margin-bottom:4px;
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="The Cloud Analyst">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#1558d6"/>
+        <path d="M9 12 L16 8 L23 12 L23 20 L16 24 L9 20 Z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="20" x2="23" y2="20" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="16" cy="16" r="1.8" fill="#fff"/>
+      </svg>
+      <span class="nav-logo-text">THE CLOUD ANALYST</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../news.html" class="active">News &amp; Research</a>
+      <a href="../about.html">About</a>
+      <a href="../showcase.html">Showcase</a>
+      <div class="nav-dropdown">
+        <a href="../resources.html">Resources ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="../resources.html#books">Books</a>
+          <a href="../resources.html#documents">Documents</a>
+          <a href="../resources.html#presentations">Presentations</a>
+          <a href="../resources.html#videos">Videos</a>
+          <a href="../resources.html#whitepapers">White Papers</a>
+        </div>
+      </div>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../contact.html" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ARTICLE HEADER -->
+  <section class="art-header">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="grid-bg"></div>
+    <div class="wrap art-header-inner">
+
+      <!-- Breadcrumb -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:0.78rem;color:var(--t2)">
+        <a href="../news.html" style="color:var(--t2);transition:color .2s" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--t2)'">← All News &amp; Research</a>
+      </div>
+
+      <!-- Meta row -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <!-- ═══════════════════════════════════════════════
+             CHANGE 3 OF 5: category, date, read time
+             ═══════════════════════════════════════════════ -->
+        <span class="art-tag">Continuous Insight</span>
+        <span style="font-size:0.78rem;color:var(--t2)">April 2026</span>
+        <span style="font-size:0.78rem;color:var(--t2)">4 min read</span>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════
+           CHANGE 4 OF 5: Article title
+           ═══════════════════════════════════════════════ -->
+      <h1 style="font-family:var(--f-display);font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;max-width:820px">
+        Software Behaves Like Infrastructure
+      </h1>
+    </div>
+  </section>
+
+  <!-- VISUAL BANNER -->
+  <div class="art-banner" style="height:auto;max-height:440px;padding:0">
+    <img src="img/CI002_Software_Behaves_Like_Infrastructure_Header.png" alt="Software Behaves Like Infrastructure" style="width:100%;height:100%;max-height:440px;object-fit:cover;display:block">
+  </div>
+
+  <!-- BODY -->
+  <div class="wrap">
+    <div class="art-layout">
+
+      <!-- ARTICLE CONTENT — write your article here -->
+      <article class="art-prose">
+        <p style="font-size:1.18rem;color:var(--t1);line-height:1.7;font-style:italic;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--b0)">Modern software does not behave like a product. It runs continuously, depends on other systems continuously, creates cost continuously, and becomes harder to remove the longer people rely on it.</p>
+
+        <p>There was a time when software still behaved like something you finished. You built it, shipped it, supported it and then moved on to the next release. The work did not end completely, but it had a shape people understood. Development was the hard part. Operation was the aftermath. The cost sat mostly at the front of the process, where everyone could see it.</p>
+        <p>That model is gone, but a lot of companies still make decisions as if it exists.</p>
+        <p>Modern software does not behave like a product. It behaves like infrastructure. It runs continuously, depends on other systems continuously, creates cost continuously and becomes harder to remove the longer people rely on it. The interface may look like a product, but underneath it is a living system with meters attached to almost every part of it.</p>
+        <p>This is the part the industry still talks around. The sales pitch was that cloud, SaaS, APIs and managed services would make building easier. That was true. A team can now assemble in a week what used to require months of procurement, installation, configuration and internal development. The friction dropped. The upfront cost dropped. The distance between idea and deployment collapsed.</p>
+        <p>The cost did not disappear. It moved.</p>
+        <p>A company no longer buys a server, installs software and watches the asset depreciate over time. It rents compute. It pays per seat. It pays per request. It pays for storage, logging, monitoring, authentication, data transfer, API calls, model usage and every small dependency that became easier to add than to question.</p>
+        <p>Each decision looks reasonable in isolation. A few cents per call. A few dollars per seat. A small monthly plan. A managed service that saves the team time. Nobody calls a meeting over one of those decisions because none of them look large enough to deserve one. The problem is that infrastructure cost does not arrive as one dramatic invoice. It arrives as a habit.</p>
+        <p>That is why software feels cheap when it is built and expensive once it is alive. The build phase is where the organization sees speed. The operating phase is where it discovers weight.</p>
+        <p>A feature is no longer just a feature. It is a permanent obligation. It has to be hosted, secured, monitored, updated, explained, debugged and understood by someone who may not have been in the room when it was created. If it touches an external service, it inherits that service's pricing, outages, policy changes, version changes and contract terms. If users depend on it, removing it becomes a political problem as much as a technical one.</p>
+        <p>This is what makes the old product mindset dangerous. A product mindset asks whether something can be launched. An infrastructure mindset asks whether it should be carried. Those are not the same question.</p>
+        <p>The easiest mistake in modern software is to confuse speed of creation with lightness of operation. AI makes that mistake even easier. It can generate code, workflows, content, interfaces, scripts, summaries and internal tools with frightening speed. That feels like leverage and often it is. The faster an organization can create software, the faster it can create things that need to be maintained.</p>
+        <p>The graveyard will not be full of failed prototypes. It will be full of successful little tools that became part of someone's workflow and then quietly turned into permanent infrastructure.</p>
+        <p>This is already happening inside companies. A team builds a small dashboard.</p>
+        <p>Another team depends on it. Someone adds an API integration. Someone else adds a notification layer. Then a customer-facing workflow touches it. Then finance wants a report from it. Then compliance wants retention rules. Then security wants access controls. What began as a useful internal tool becomes a system nobody can safely ignore.</p>
+        <p>At that point, the original build cost is almost irrelevant. The real cost is continuity.</p>
+        <p>This is also why bad architecture has changed character. It used to be something you paid for later when a rewrite became necessary. Now you pay for it constantly.</p>
+        <p>Every unnecessary service, every redundant workflow, every poorly designed integration, every noisy process that runs when it does not need to run becomes part of the monthly cost of the business.</p>
+        <p>The bill is not just financial. It is operational. Engineers spend time tracing failures across systems that should never have been connected. New hires take longer to become useful because the environment has too many hidden dependencies.</p>
+        <p>Simple changes require coordination because every feature touches something else. Finance sees the cloud bill. Support sees the edge cases. Security sees the attack surface. Leadership sees slower execution and usually reaches for the wrong diagnosis.</p>
+        <p>They think they need more capacity. Sometimes they do. Often they need less system.</p>
+        <p>That is the uncomfortable part. Modern software invites organizations to keep adding. More services, more tools, more automations, more AI layers, more dashboards, more vendors. Each one arrives with a justification. Each one solves a local problem. Together, they create a landscape that behaves less like a product portfolio and more like a utility grid assembled by committee.</p>
+        <p>Once that happens, simplicity is no longer a design preference. It is a survival skill.</p>
+        <p>The companies that understand this will not stop building. That is not the point.</p>
+        <p>They will build with a different set of questions. What does this cost every time it runs? Who owns it when the person who built it leaves? What breaks if the vendor changes pricing or the API goes down? Can this be removed cleanly? Does this reduce operational weight, or does it just move the work somewhere less visible?</p>
+        <p>Those questions sound slower at first. They are not. They are how you avoid spending the next three years paying for a decision that took three minutes to approve.</p>
+        <p>Software still looks like software because the interface is clean. Buttons, dashboards, forms, outputs. It feels contained. Underneath, modern software behaves like infrastructure. It is always on, always connected, always consuming, always becoming part of the load-bearing structure of the company.</p>
+        <p>Infrastructure has a rule software people keep forgetting. You do not just build it.</p>
+      </article>
+
+      <!-- SIDEBAR (auto-hides on mobile) -->
+      <aside class="art-sidebar">
+        <div class="sidebar-meta">
+          <h4>Article Info</h4>
+          <!-- Update these to match your article header -->
+          <div class="meta-row"><span class="mk">Category</span><span class="mv">Continuous Insight</span></div>
+          <div class="meta-row"><span class="mk">Published</span><span class="mv">April 2026</span></div>
+          <div class="meta-row"><span class="mk">Read time</span><span class="mv">4 min</span></div>
+          <div class="meta-row"><span class="mk">Author</span><span class="mv">Steven Higashi</span></div>
+        </div>
+
+        
+      </aside>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="art-nav">
+      <a href="../news.html">← Back to All News &amp; Research</a>
+      <!-- Optional: link to next article. Delete if not needed. -->
+      <a href="we-didnt-remove-cost.html" class="art-nav-next">
+        <div>
+          <span class="label-sm">Next Article</span>
+          We Didn't Remove Cost. We Made It Continuous.
+        </div>
+        →
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="f-logo chrome-s">The Cloud Analyst</span>
+    <span class="f-copy">&copy; 2026 The Cloud Analyst. All rights reserved.</span>
+    <div class="f-links">
+      <a href="#">RSS</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-links a').forEach(l =>
+  l.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'))
+);
+</script>
+</body>
+</html>

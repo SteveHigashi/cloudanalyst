@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ═══════════════════════════════════════════════════════════
+     CHANGE 1 OF 5: Update this description for every article
+     ═══════════════════════════════════════════════════════════ -->
+<meta name="description" content="Technology has always been sold with a promise hiding inside it: do this with software and it will cost less. The promise was not entirely false. It was incomplete.">
+<meta http-equiv="X-Frame-Options" content="DENY"><meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<!-- ═══════════════════════════════════════════════════════════
+     CHANGE 2 OF 5: Page title
+     ═══════════════════════════════════════════════════════════ -->
+<title>We Didn't Remove Cost. We Made It Continuous. | The Cloud Analyst</title>
+<link rel="stylesheet" href="../tca.css">
+<style>
+/* ── ARTICLE LAYOUT ─────────────────────────────────── */
+.art-header{
+  padding-top:148px;padding-bottom:56px;
+  background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-0) 100%);
+  position:relative;overflow:hidden;
+}
+.art-header .grid-bg::before{background-size:50px 50px}
+.art-header-inner{position:relative;z-index:2}
+
+/* Visual banner — the large decorative element below the headline */
+.art-banner{
+  height:280px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#060f22 0%,#0a1e44 50%,#06142e 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.art-banner::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+}
+.banner-word{
+  font-family:var(--f-display);font-weight:800;font-size:10rem;
+  letter-spacing:-0.05em;line-height:1;
+  background:var(--chrome);background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 6s ease-in-out infinite;
+  opacity:0.12;user-select:none;position:relative;z-index:1;
+}
+@media(max-width:600px){.banner-word{font-size:5rem}.art-banner{height:180px}}
+
+/* ── BODY LAYOUT ────────────────────────────────────── */
+.art-layout{
+  display:grid;
+  grid-template-columns:1fr 280px;
+  gap:64px;
+  padding:72px 0 110px;
+  align-items:start;
+}
+@media(max-width:900px){
+  .art-layout{grid-template-columns:1fr;gap:48px}
+  .art-sidebar{display:none}
+}
+
+/* ── PROSE OVERRIDES FOR ARTICLES ───────────────────── */
+.art-prose{max-width:none}
+.art-prose p{font-size:1.05rem;line-height:1.85;margin-bottom:26px;color:var(--t1)}
+.art-prose h2{
+  font-family:var(--f-display);font-size:1.8rem;font-weight:800;
+  letter-spacing:-0.03em;margin:56px 0 18px;color:var(--t0);
+  padding-top:56px;border-top:1px solid var(--b0);
+}
+.art-prose h3{
+  font-family:var(--f-display);font-size:1.25rem;font-weight:700;
+  letter-spacing:-0.02em;margin:36px 0 12px;color:var(--t0);
+}
+.art-prose ul,.art-prose ol{margin:0 0 26px 0;padding:0}
+.art-prose ul li,.art-prose ol li{
+  font-size:1rem;line-height:1.8;color:var(--t1);
+  padding:6px 0 6px 24px;position:relative;
+}
+.art-prose ul li::before{
+  content:'';position:absolute;left:0;top:15px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue);opacity:0.55;
+}
+.art-prose ol{counter-reset:ol;padding-left:0}
+.art-prose ol li{counter-increment:ol;padding-left:32px}
+.art-prose ol li::before{
+  content:counter(ol);position:absolute;left:0;
+  font-family:var(--f-mono);font-size:0.72rem;color:var(--blue);
+  font-weight:700;top:8px;
+}
+.art-prose blockquote{
+  border-left:2px solid var(--b-blue);
+  margin:36px 0;padding:18px 28px;
+  background:rgba(26,143,255,0.04);border-radius:0 var(--r-md) var(--r-md) 0;
+}
+.art-prose blockquote p{color:var(--t1);font-style:italic;font-size:1.05rem;margin-bottom:0}
+.art-prose a{color:var(--blue);border-bottom:1px solid rgba(26,143,255,0.3);transition:border-color .2s}
+.art-prose a:hover{border-color:var(--blue)}
+.art-prose code{
+  font-family:var(--f-mono);font-size:0.85em;
+  background:rgba(26,143,255,0.08);border:1px solid var(--b-blue);
+  border-radius:4px;padding:2px 8px;color:var(--t0);
+}
+.art-prose pre{
+  background:var(--bg-2);border:1px solid var(--b0);
+  border-radius:var(--r-md);padding:24px;overflow-x:auto;margin:28px 0;
+}
+.art-prose pre code{background:none;border:none;padding:0;font-size:0.88rem;line-height:1.7}
+.art-prose hr{border:none;border-top:1px solid var(--b0);margin:56px 0}
+
+/* ── SIDEBAR ────────────────────────────────────────── */
+.art-sidebar{position:sticky;top:96px}
+.sidebar-meta{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);padding:24px;margin-bottom:20px;
+}
+.sidebar-meta h4{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:14px;
+}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--b0);font-size:0.84rem;
+}
+.meta-row:last-child{border-bottom:none}
+.meta-row .mk{color:var(--t2);font-size:0.78rem}
+.meta-row .mv{color:var(--t1)}
+.sidebar-toc{
+  background:var(--bg-card);border:1px solid var(--b0);
+  border-radius:var(--r-lg);padding:24px;
+}
+.sidebar-toc h4{
+  font-family:var(--f-mono);font-size:0.62rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:16px;
+}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-list a{
+  font-size:0.82rem;color:var(--t1);padding:7px 10px;
+  border-radius:var(--r-sm);transition:all .2s;display:block;
+  border-left:2px solid transparent;
+}
+.toc-list a:hover{color:var(--t0);background:rgba(255,255,255,0.04);border-left-color:var(--blue)}
+
+/* ── REFERENCES ─────────────────────────────────────── */
+.art-refs{
+  margin-top:64px;padding-top:32px;border-top:1px solid var(--b0);
+}
+.art-refs h4{
+  font-family:var(--f-mono);font-size:0.65rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:16px;
+}
+.art-refs ol{list-style:decimal;padding-left:20px}
+.art-refs li{font-size:0.82rem;color:var(--t2);margin-bottom:8px;line-height:1.5}
+.art-refs a{color:var(--blue);word-break:break-all}
+
+/* ── BOTTOM NAV ─────────────────────────────────────── */
+.art-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:40px 0;border-top:1px solid var(--b0);margin-top:64px;
+  flex-wrap:wrap;gap:16px;
+}
+.art-nav a{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--t2);transition:color .2s;
+}
+.art-nav a:hover{color:var(--blue)}
+.art-nav-next{
+  text-align:right;
+  font-family:var(--f-display);font-size:1rem;font-weight:700;
+  color:var(--t0);max-width:300px;margin-left:auto;
+}
+.art-nav-next .label-sm{
+  font-family:var(--f-body);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--t2);
+  display:block;margin-bottom:4px;
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="The Cloud Analyst">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#1558d6"/>
+        <path d="M9 12 L16 8 L23 12 L23 20 L16 24 L9 20 Z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="20" x2="23" y2="20" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="16" cy="16" r="1.8" fill="#fff"/>
+      </svg>
+      <span class="nav-logo-text">THE CLOUD ANALYST</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../news.html" class="active">News &amp; Research</a>
+      <a href="../about.html">About</a>
+      <a href="../showcase.html">Showcase</a>
+      <div class="nav-dropdown">
+        <a href="../resources.html">Resources ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="../resources.html#books">Books</a>
+          <a href="../resources.html#documents">Documents</a>
+          <a href="../resources.html#presentations">Presentations</a>
+          <a href="../resources.html#videos">Videos</a>
+          <a href="../resources.html#whitepapers">White Papers</a>
+        </div>
+      </div>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../contact.html" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ARTICLE HEADER -->
+  <section class="art-header">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="grid-bg"></div>
+    <div class="wrap art-header-inner">
+
+      <!-- Breadcrumb -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:0.78rem;color:var(--t2)">
+        <a href="../news.html" style="color:var(--t2);transition:color .2s" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--t2)'">← All News &amp; Research</a>
+      </div>
+
+      <!-- Meta row -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <!-- ═══════════════════════════════════════════════
+             CHANGE 3 OF 5: category, date, read time
+             ═══════════════════════════════════════════════ -->
+        <span class="art-tag">Continuous Insight</span>
+        <span style="font-size:0.78rem;color:var(--t2)">April 2026</span>
+        <span style="font-size:0.78rem;color:var(--t2)">5 min read</span>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════
+           CHANGE 4 OF 5: Article title
+           ═══════════════════════════════════════════════ -->
+      <h1 style="font-family:var(--f-display);font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;max-width:820px">
+        We Didn't Remove Cost. We Made It Continuous.
+      </h1>
+    </div>
+  </section>
+
+  <!-- VISUAL BANNER -->
+  <div class="art-banner" style="height:auto;max-height:440px;padding:0">
+    <img src="img/CI003_Continuous_Cost_Header.png" alt="We Didn't Remove Cost. We Made It Continuous." style="width:100%;height:100%;max-height:440px;object-fit:cover;display:block">
+  </div>
+
+  <!-- BODY -->
+  <div class="wrap">
+    <div class="art-layout">
+
+      <!-- ARTICLE CONTENT — write your article here -->
+      <article class="art-prose">
+        <p style="font-size:1.18rem;color:var(--t1);line-height:1.7;font-style:italic;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--b0)">Technology has always been sold with a promise hiding inside it: do this with software and it will cost less. The promise was not entirely false. It was incomplete.</p>
+
+        <p>Technology has always been sold with a promise hiding inside it. Do this with software and it will cost less. That was the bargain. Replace the manual task.</p>
+        <p>Automate the workflow. Reduce the headcount. Remove the friction. The work that used to require people, time, coordination and attention would become cleaner, faster and cheaper once a system handled it.</p>
+        <p>The promise was not entirely false. It was incomplete.</p>
+        <p>Software does reduce certain kinds of cost. It removes repetitive labor. It shortens processes. It can make one person capable of doing work that used to require a team. That part is real. Pretending otherwise is pointless.</p>
+        <p>The deeper pattern is more uncomfortable. Technology rarely removes cost completely. It changes where the cost lives.</p>
+        <p>A manual process has obvious weight. Someone has to do the work. Someone else may have to check it. The cost is visible because the person is visible. There is a salary, a workload, a delay, a bottleneck. Everyone understands that as expense.</p>
+        <p>Software hides expense better.</p>
+        <p>It turns the same process into subscriptions, cloud usage, API calls, storage, monitoring, maintenance, vendor contracts, permissions, security reviews, support tickets, documentation and the quiet internal dependency that nobody notices until the system breaks. The work did not vanish. It sank below the floorboards.</p>
+        <p>This is why so many automation projects look better in the proposal than they do two years later. The proposal compares the system against the current manual process. It counts the labor saved. It counts the time saved. It points at the visible inefficiency and says, correctly, that software can reduce it. What it usually does not count is the permanent operational life of the thing being created.</p>
+        <p>That is where the arithmetic changes.</p>
+        <p>A person doing a task is expensive, but the cost is bounded by the person's time. A system doing the task can be cheaper per execution, but only if the system is simple, stable, well-scoped and properly maintained. Once it starts growing dependencies, touching other workflows, generating edge cases and requiring oversight, the savings become less obvious. The organization may still save money.</p>
+        <p>It did not remove cost. It converted cost into continuity.</p>
+        <p>This is the pattern behind a lot of modern business fragility. Companies replace people with systems, then forget that systems also require care. They do not ask who owns the workflow once it is automated. They do not ask what happens when the API changes, when the vendor raises prices, when the data format shifts, when the person who understood the logic leaves, or when the automated process makes a mistake at scale.</p>
+        <p>Manual mistakes are usually slow. Automated mistakes are efficient.</p>
+        <p>That efficiency is part of the danger. A bad manual process wastes time in a way people can see. A bad automated process can run thousands of times before anyone understands what it is doing. The cost arrives later, not as a single failure, but as reconciliation work, customer confusion, support volume, compliance exposure and the expensive discovery that the system has been confidently doing the wrong thing.</p>
+        <p>AI sharpens this problem. The appeal of AI is that it makes execution feel almost weightless. Generate the report. Classify the ticket. Summarize the meeting. Draft the response. Build the workflow. Write the code. The visible effort drops so quickly that it feels like cost has collapsed.</p>
+        <p>Every AI workflow has a second layer. The model has to be called. The output has to be checked. The data has to be governed. The prompt has to be maintained. The edge cases have to be handled. The workflow has to be monitored. Someone has to decide what happens when the answer is plausible and wrong.</p>
+        <p>That last part is where many companies will bleed. They will automate the surface of the work and keep the risk underneath it. Then they will wonder why the system still needs people, why the savings are smaller than expected and why the process now feels harder to understand even though fewer humans are touching it.</p>
+        <p>This is the hidden trade. Before automation, the cost was often labor. After automation, the cost becomes operation. Operation is not a one-time event. It is a permanent relationship with the system you created.</p>
+        <p>That means the most important question is not "Can we automate this?" Almost everything can be automated badly. The better question is whether the automation reduces the total burden of the organization or simply moves the burden into a place where nobody is measuring it properly.</p>
+        <p>A company can automate a support process and reduce ticket handling time. Good.</p>
+        <p>If the automation creates confusing answers, increases escalations, frustrates customers, requires constant tuning and depends on three vendors with separate pricing models, the cost did not disappear. It changed costume.</p>
+        <p>A company can automate reporting and reduce analyst hours. Good. If the reports become easier to generate than to interpret, leadership may drown in polished output that does not improve decisions. The cost moves from production to judgment.</p>
+        <p>A company can automate development and ship faster. Good. If the codebase fills with disposable logic, weak abstractions and poorly understood dependencies, the cost moves from writing code to carrying code.</p>
+        <p>That is the recurring mistake. We count the saved effort. We ignore the carried system.</p>
+        <p>The companies that handle this well will not be anti-technology. They will simply be more honest about the full lifecycle of what they build. They will evaluate automation the way an operator evaluates infrastructure, not the way a vendor evaluates a demo. What does this cost to run? What does this cost to understand?</p>
+        <p>What does this cost when it fails? What does this cost when it succeeds and usage increases? What does this cost when we need to change it?</p>
+        <p>Those questions matter because continuous cost compounds quietly. It does not announce itself as a bad decision on day one. It shows up slowly, spread across invoices, meetings, delays, dependencies and headcount that exists only because the system now needs caretakers.</p>
+        <p>That is why the old story is no longer enough. Technology did not make business weightless. It changed the shape of the weight. Less labor in one place. More infrastructure somewhere else. Less manual effort. More operational responsibility. Fewer visible workers. More invisible systems that have to be paid for, watched, secured and understood.</p>
+        <p>We didn't remove cost. We made it continuous.</p>
+      </article>
+
+      <!-- SIDEBAR (auto-hides on mobile) -->
+      <aside class="art-sidebar">
+        <div class="sidebar-meta">
+          <h4>Article Info</h4>
+          <!-- Update these to match your article header -->
+          <div class="meta-row"><span class="mk">Category</span><span class="mv">Continuous Insight</span></div>
+          <div class="meta-row"><span class="mk">Published</span><span class="mv">April 2026</span></div>
+          <div class="meta-row"><span class="mk">Read time</span><span class="mv">5 min</span></div>
+          <div class="meta-row"><span class="mk">Author</span><span class="mv">Steven Higashi</span></div>
+        </div>
+
+        
+      </aside>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="art-nav">
+      <a href="../news.html">← Back to All News &amp; Research</a>
+      <!-- Optional: link to next article. Delete if not needed. -->
+      <a href="you-dont-win-by-navigating-people.html" class="art-nav-next">
+        <div>
+          <span class="label-sm">Next Article</span>
+          You Don't Win by Navigating People. You Win by Controlling Outcomes.
+        </div>
+        →
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="f-logo chrome-s">The Cloud Analyst</span>
+    <span class="f-copy">&copy; 2026 The Cloud Analyst. All rights reserved.</span>
+    <div class="f-links">
+      <a href="#">RSS</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-links a').forEach(l =>
+  l.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'))
+);
+</script>
+</body>
+</html>

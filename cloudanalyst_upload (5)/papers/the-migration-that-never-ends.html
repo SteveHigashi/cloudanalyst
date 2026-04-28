@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  ═══════════════════════════════════════════════════
+  WHITEPAPER LANDING PAGE TEMPLATE
+  To customise for a new paper, change these 5 things:
+  1. <title> tag below
+  2. meta description
+  3. .wp-category span
+  4. .wp-title h1
+  5. .wp-summary p
+  Everything else is identical across all papers.
+  ═══════════════════════════════════════════════════
+-->
+<meta name="description" content="Why cloud migrations stall, stretch, and quietly become permanent. A behavioral whitepaper from The Cloud Analyst.">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<title>The Migration That Never Ends | The Cloud Analyst</title>
+<link rel="stylesheet" href="../tca.css">
+<style>
+/* ── LANDING PAGE SPECIFIC ───────────────────────── */
+body { background: #f5f7fb }
+
+.lp-wrap {
+  min-height: 100vh;
+  padding: 100px 28px 60px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.lp-inner {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .lp-inner { grid-template-columns: 1fr; gap: 36px; }
+  .lp-wrap { padding: 90px 20px 48px; }
+}
+
+/* Left: paper info */
+.lp-info {}
+
+.lp-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.76rem; font-weight: 600; color: var(--t2);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 32px; transition: color .18s;
+}
+.lp-back:hover { color: var(--blue) }
+.lp-back::before { content: '←' }
+
+.lp-category {
+  font-family: var(--f-mono); font-size: 0.62rem;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.lp-category::before {
+  content: ''; width: 12px; height: 2px;
+  background: var(--blue); border-radius: 1px; display: block;
+}
+
+.lp-title {
+  font-family: var(--f-head);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 300; font-style: italic;
+  letter-spacing: -0.03em; line-height: 1.1;
+  color: var(--t0); margin-bottom: 10px;
+}
+
+.lp-subtitle {
+  font-size: 1rem; color: var(--t2);
+  font-style: italic; margin-bottom: 28px;
+}
+
+.lp-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue-bd), transparent);
+  margin-bottom: 28px;
+}
+
+.lp-summary {
+  font-size: 1rem; color: var(--t1); line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.lp-meta {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.lp-meta-item {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.lp-meta-label {
+  font-family: var(--f-mono); font-size: 0.58rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--t3); font-weight: 500;
+}
+.lp-meta-value {
+  font-size: 0.88rem; font-weight: 600; color: var(--t1);
+}
+
+/* Preview snippet */
+.lp-preview {
+  background: #fff; border: 1px solid var(--b0);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 18px 22px;
+}
+.lp-preview p {
+  font-size: 0.9rem; color: var(--t1);
+  line-height: 1.7; font-style: italic;
+}
+.lp-preview cite {
+  display: block; margin-top: 10px;
+  font-size: 0.72rem; color: var(--t3);
+  font-style: normal; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* Right: form card */
+.lp-card {
+  background: #fff; border: 1px solid var(--b0);
+  border-radius: var(--r-xl); padding: 36px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  position: sticky; top: 88px;
+}
+
+.lp-card-head {
+  margin-bottom: 24px;
+}
+.lp-card-head h2 {
+  font-family: var(--f-head); font-size: 1.25rem;
+  font-weight: 400; font-style: italic;
+  color: var(--t0); margin-bottom: 6px;
+}
+.lp-card-head p {
+  font-size: 0.82rem; color: var(--t2); line-height: 1.55;
+}
+
+/* Form fields */
+.lp-form { display: flex; flex-direction: column; gap: 14px; }
+
+.lp-field { display: flex; flex-direction: column; gap: 5px; }
+.lp-field label {
+  font-family: var(--f-mono); font-size: 0.6rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--t3); font-weight: 500;
+  display: flex; align-items: center; gap: 4px;
+}
+.lp-field label .req {
+  color: var(--blue); font-size: 0.7rem; line-height: 1;
+}
+.lp-field input,
+.lp-field select {
+  width: 100%; background: var(--bg);
+  border: 1.5px solid var(--b1); border-radius: var(--r-sm);
+  padding: 10px 13px; color: var(--t0);
+  font-family: var(--f-body); font-size: 0.9rem;
+  outline: none; transition: border-color .18s;
+  -webkit-appearance: none; appearance: none;
+}
+.lp-field input:focus,
+.lp-field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(21,88,214,0.08);
+}
+.lp-field input.optional { background: #fff }
+
+.lp-field-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+@media (max-width: 440px) { .lp-field-row { grid-template-columns: 1fr } }
+
+/* Submit */
+.lp-submit {
+  width: 100%; padding: 13px;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: var(--r-sm);
+  font-family: var(--f-body); font-size: 0.86rem;
+  font-weight: 700; cursor: pointer;
+  transition: all .2s; margin-top: 4px;
+  box-shadow: 0 2px 10px rgba(21,88,214,0.25);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.lp-submit:hover {
+  background: var(--blue-mid);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(21,88,214,0.32);
+}
+.lp-submit:disabled {
+  opacity: 0.6; cursor: not-allowed; transform: none;
+}
+
+.lp-fine {
+  font-size: 0.7rem; color: var(--t3);
+  text-align: center; line-height: 1.5; margin-top: 10px;
+}
+
+/* Success state */
+.lp-success {
+  display: none; text-align: center; padding: 12px 0;
+}
+.lp-success .check {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--green-lt); border: 1px solid var(--green-bd);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin: 0 auto 16px;
+}
+.lp-success h3 {
+  font-family: var(--f-head); font-size: 1.2rem;
+  font-style: italic; color: var(--t0); margin-bottom: 8px;
+}
+.lp-success p {
+  font-size: 0.86rem; color: var(--t1);
+  line-height: 1.6; margin-bottom: 20px;
+}
+.lp-download {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; background: var(--green);
+  color: #fff; border-radius: var(--r-sm);
+  font-size: 0.82rem; font-weight: 700;
+  transition: all .2s;
+}
+.lp-download:hover { opacity: 0.88; transform: translateY(-1px) }
+
+/* Error message */
+.lp-error {
+  display: none; font-size: 0.78rem; color: #dc2626;
+  background: #fef2f2; border: 1px solid #fecaca;
+  border-radius: var(--r-sm); padding: 10px 14px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="The Cloud Analyst">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#1558d6"/>
+        <path d="M9 12 L16 8 L23 12 L23 20 L16 24 L9 20 Z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="20" x2="23" y2="20" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="16" cy="16" r="1.8" fill="#fff"/>
+      </svg>
+      <span class="nav-logo-text">THE CLOUD ANALYST</span>
+    </a>
+        <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a><a href="../news.html">News &amp; Research</a><a href="../about.html">About</a><a href="../showcase.html">Showcase</a>
+      <div class="nav-dropdown"><a href="../resources.html">Resources ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="../resources.html#books">Books</a><a href="../resources.html#documents">Documents</a>
+          <a href="../resources.html#presentations">Presentations</a><a href="../resources.html#videos">Videos</a>
+          <a href="../resources.html#whitepapers">White Papers</a>
+        </div>
+      </div>
+      <a href="../glossary.html">Glossary</a><a href="../contact.html" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="lp-wrap">
+  <div class="lp-inner">
+
+    <!-- LEFT: Paper info -->
+    <div class="lp-info">
+      <a href="../index.html" class="lp-back">Back to The Cloud Analyst</a>
+
+      <!-- ═══ CHANGE 1: Category label ═══ -->
+      <div class="lp-category">White Paper · Behavioral Series</div>
+
+      <!-- ═══ CHANGE 2: Title ═══ -->
+      <h1 class="lp-title">The Migration<br>That Never Ends</h1>
+
+      <!-- ═══ CHANGE 3: Subtitle ═══ -->
+      <p class="lp-subtitle">Why cloud migrations stall, stretch, and quietly become something nobody planned for.</p>
+
+      <div class="lp-divider"></div>
+
+      <!-- ═══ CHANGE 4: Summary ═══ -->
+      <p class="lp-summary">Most cloud migrations were sold on a timeline that no longer applies. They were never finished. The project that started as a transition became permanent operational overhead. Two cloud providers, three regions, half the workloads still on-prem, and nobody in the room can remember when the cutover date stopped being discussed.</p>
+      <p class="lp-summary">This paper examines why migrations stall at the 60% mark and what to look for before signing the next one. Field observations from infrastructure leaders running multi-year programs that were supposed to be done by now.</p>
+
+      <!-- ═══ CHANGE 5: Meta (pages, read time, date) ═══ -->
+      <div class="lp-meta">
+        <div class="lp-meta-item">
+          <span class="lp-meta-label">Pages</span>
+          <span class="lp-meta-value">13</span>
+        </div>
+        <div class="lp-meta-item">
+          <span class="lp-meta-label">Read time</span>
+          <span class="lp-meta-value">~20 min</span>
+        </div>
+        <div class="lp-meta-item">
+          <span class="lp-meta-label">Published</span>
+          <span class="lp-meta-value">April 2026</span>
+        </div>
+        <div class="lp-meta-item">
+          <span class="lp-meta-label">Format</span>
+          <span class="lp-meta-value">PDF</span>
+        </div>
+      </div>
+
+      <!-- Pull quote from the paper -->
+      <div class="lp-preview">
+        <p>"The migration was not abandoned. It was absorbed. That is worse."</p>
+        <cite>From the paper</cite>
+      </div>
+    </div>
+
+    <!-- RIGHT: Direct download -->
+    <div class="lp-card">
+      <div class="lp-card-head">
+        <h2>Read the paper</h2>
+        <p>Free to read. No signup required.</p>
+      </div>
+
+      <div style="padding:0 28px 28px">
+        <a href="../papers/bp-002-the-migration-that-never-ends.pdf" class="lp-submit" download style="display:block;text-align:center;padding:14px 24px;font-size:0.86rem;font-weight:700;letter-spacing:0.02em;background:var(--blue);color:#fff;border-radius:var(--r-md);text-decoration:none;transition:all .2s">
+          Download PDF →
+        </a>
+
+        <a href="../papers/bp-002-the-migration-that-never-ends.pdf" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;padding:12px;font-size:0.78rem;font-weight:600;color:var(--t2);text-decoration:none;border:1px solid var(--b1);border-radius:var(--r-md);transition:all .2s">
+          Open in browser
+        </a>
+
+        <p style="margin-top:20px;font-size:0.72rem;color:var(--t3);line-height:1.6;text-align:center">
+          Building trust first. Future papers may require a quick email signup so we can let readers know about new research.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('open')));</script>
+</body>
+</html>

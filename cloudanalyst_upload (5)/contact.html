@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact The Cloud Analyst, get in touch to showcase your product, contribute a podcast, or discuss challenges.">
+<meta http-equiv="X-Frame-Options" content="DENY"><meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<title>Contact, The Cloud Analyst</title>
+<link rel="stylesheet" href="tca.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="The Cloud Analyst">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#1558d6"/>
+        <path d="M9 12 L16 8 L23 12 L23 20 L16 24 L9 20 Z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <line x1="9" y1="20" x2="23" y2="20" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="16" cy="16" r="1.8" fill="#fff"/>
+      </svg>
+      <span class="nav-logo-text">THE CLOUD ANALYST</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="news.html">News &amp; Research</a><a href="about.html">About</a><a href="showcase.html">Showcase</a>
+      <div class="nav-dropdown"><a href="resources.html">Resources ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="resources.html#books">Books</a><a href="resources.html#documents">Documents</a>
+          <a href="resources.html#presentations">Presentations</a><a href="resources.html#videos">Videos</a>
+          <a href="resources.html#whitepapers">White Papers</a>
+        </div>
+      </div>
+      <a href="glossary.html">Glossary</a><a href="contact.html" class="nav-cta active">Contact</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+  <section class="page-header">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="grid-bg"></div>
+    <div class="wrap" style="position:relative;z-index:2">
+      <div class="ph-line"></div>
+      <div class="label">Get In Touch</div>
+      <h1>Let's <span class="chrome">Connect</span></h1>
+      <p>Have a question, want to showcase your company, contribute a podcast, or just want to talk tech? I'd love to hear from you.</p>
+    </div>
+  </section>
+  <div class="c-divider"></div>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid-2" style="align-items:start">
+        <form style="display:flex;flex-direction:column;gap:18px" onsubmit="event.preventDefault();this.innerHTML='<div style=padding:32px;text-align:center;color:var(--blue)>Message sent! I\'ll be in touch soon.</div>'">
+          <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="What's this about?"></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell me your thoughts, ask questions, share challenges..."></textarea></div>
+          <button type="submit" class="btn-primary" style="align-self:flex-start">Send Message →</button>
+        </form>
+        <div class="prose">
+          <h2 style="margin-top:0">Reasons to Reach Out</h2>
+          <h3>Showcase Your Company</h3>
+          <p>If you'd like me to showcase your company, set up an appointment so we can get acquainted. I want to understand what you offer and how your solution solves real challenges.</p>
+          <h3>Contribute a Podcast</h3>
+          <p>Interested in sharing your thoughts on solutions you've used? Whether you're a vendor, a customer, or an industry expert, your perspective is valuable.</p>
+          <h3>Ask Questions</h3>
+          <p>If you're a current customer of a showcased product or thinking about using one, tell me your challenges. If I can't answer something, I'll reach out to the vendor on your behalf.</p>
+          <div style="margin-top:24px;padding:18px 22px;background:var(--blue-glow);border:1px solid var(--b-blue);border-radius:var(--r-md);font-size:0.84rem;color:var(--t1)">
+            Want to advertise on a showcase page? Advertising is limited to one advertisement per showcase, no one likes being bombarded.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+  <span class="f-logo chrome-s">The Cloud Analyst</span>
+  <span class="f-copy">&copy; 2026 The Cloud Analyst. All rights reserved.</span>
+  <div class="f-links"><a href="#">RSS</a><a href="#">LinkedIn</a><a href="#">Twitter</a></div>
+</div></footer>
+<script>document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('open')));</script>
+</body>
+</html>
